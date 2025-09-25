@@ -1,0 +1,21 @@
+apiversion:v1
+kind:Depolyment
+metadata:
+  name:docker-app-depolyment
+spec:
+  replicas:3
+  selector:
+    matchLabels:
+      app:docker-app-depolyment
+  template:
+    metadata:
+      labels:
+        app:docker-app-depolyment
+    spec:
+      containers:
+      - name:k8s-container
+       image:gsakthipriya4/docker-app:1.0.0
+       ports:
+       - containerport:8093
+      imagePullSecrets:
+       - name:dockerhub-secret

@@ -1,0 +1,14 @@
+apiversion:v1
+kind:Service
+meta-data:
+  name:docker-app-service
+spec:
+  selector:
+    app: docker-app-depolyment
+  ports:
+    -protocol: TCP
+    port:80
+    targetPort:8093
+  type:LoadBalancer
+
+  
